@@ -1,0 +1,30 @@
+[package]
+name = "resume-plus-plus"
+version = "1.0.0"
+description = "A local resume library, builder, and job-tailoring workspace"
+edition = "2021"
+rust-version = "1.90"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# DOCX files are ZIP archives of XML. Only the deflate reader is needed.
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+quick-xml = "0.42"
+
+[target.'cfg(windows)'.dependencies]
+# Both are already compiled by Tauri's webview layer; versions must match wry's.
+webview2-com = "0.39"
+windows = { version = "0.62", features = ["Win32_Foundation"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"

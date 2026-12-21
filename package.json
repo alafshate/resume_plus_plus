@@ -1,0 +1,37 @@
+{
+  "name": "resume-plus-plus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "tauri": "tauri",
+    "desktop": "node --env-file-if-exists=.env node_modules/@tauri-apps/cli/tauri.js dev",
+    "package": "tauri build --bundles nsis",
+    "package:windows": "node scripts/build-windows.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "check": "node scripts/check.mjs --all",
+    "test": "node --import ./tests/register.mjs --test \"tests/*.test.mjs\"",
+    "test:desktop": "node tests/desktop/run.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.10.0",
+    "@tauri-apps/plugin-dialog": "^2.6.0",
+    "lucide-react": "^0.563.0",
+    "pdfjs-dist": "~5.4.296",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.7.3",
+    "vite": "^6.4.5"
+  }
+}
